@@ -10,11 +10,13 @@
             <p class="page-title"><%= pageTitle %></p>
             <div class="page-info">
                 <% if (typeof locals.currentUser !== 'undefined' && currentUser.is_admin) {%>
-                <p>Hello <%= currentUser.first_name %>, help keep the message board tidy!</p>
+                <p>Hello <%= currentUser.first_name %>, keep <a href="/messages/new">sending</a> messages and help keep
+                    the message board tidy!</p>
                 <% } %>
 
                 <% if (typeof locals.currentUser !== 'undefined' &&  !currentUser.is_admin && currentUser.is_club_member) {%>
-                <p>Hello <%= currentUser.first_name %>. <a href="/users/join-admins">Join</a> the admins to be able to
+                <p>Hello <%= currentUser.first_name %>. Keep <a href="/messages/new">sending</a> messages and <a
+                        href="/users/join-admins">join</a> the admins to be able to
                     delete
                     user
                     messages.</p>
