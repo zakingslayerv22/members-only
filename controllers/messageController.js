@@ -1,8 +1,12 @@
-const db = require("../db/messagesQueries");
+const db = require("../db/pool");
+const Message = require("../db/Message");
 const { validationResult } = require("express-validator");
 
+const message = new Message(db);
+
 const getNewestMessagesWithSenderNames = async (req, res) => {
-  const messagesAndSenderNames = await db.getNewestMessagesWithSenderNames();
+  const messagesAndSenderNames =
+    await message.getNewestMessagesWithSenderNames();
 
   const successMessage = req.session.successMessage ?? null;
   const errors = req.session.errors ?? null;
@@ -45,7 +49,7 @@ const createMessagePost = async (req, res) => {
   const { title, messageBody } = req.body;
 
   try {
-    await db.createMessage({ title, messageBody, userId: req.user.id });
+    await message.createMessage({ title, messageBody, userId: req.user.id });
 
     req.session.successMessage = "Message successfully sent.";
     res.redirect("/messages");
@@ -65,7 +69,7 @@ const createMessagePost = async (req, res) => {
 const deleteMessagePost = async (req, res) => {
   const { id } = req.params;
   try {
-    await db.deleteMessageById(id);
+    await message.deleteMessageById(id);
 
     req.session.successMessage = "Message successfully deleted.";
     res.redirect("/messages");
