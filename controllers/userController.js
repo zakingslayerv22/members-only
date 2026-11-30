@@ -1,6 +1,9 @@
-const db = require("../db/usersQueries");
+const db = require("../db/pool");
+const User = require("../db/User");
 const { validationResult } = require("express-validator");
 const userService = require("../services/userService");
+
+const user = new User(db)
 
 const getSignupForm = (req, res) => {
   res.render("users/signup", {
@@ -60,7 +63,7 @@ const createUser = async (req, res, next) => {
 const getLoginForm = (req, res) => {
   //Grab the data from the session or set defaults if they visited the page directly
 
-  const errorMessages = req.session.messages;
+  const errorMessages = req.session.messages; //From passport
   const flashData = req.session.loginPageData || {};
 
   // Clear these session variables immediately
@@ -120,7 +123,7 @@ const updateUserToMember = async (req, res) => {
   }
 
   try {
-    await db.updateUserToMemberById(req.user.id);
+    await user.updateUserToMemberById(req.user.id);
 
     req.session.successMessage = "Awesome! You are now a club member!";
 
@@ -172,7 +175,7 @@ const updateMemberToAdmin = async (req, res) => {
   }
 
   try {
-    await db.updateMemberToAdminById(req.user.id);
+    await user.updateMemberToAdminById(req.user.id);
 
     req.session.successMessage = "Awesome! You are now an admin!";
 
