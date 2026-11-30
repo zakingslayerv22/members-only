@@ -15,11 +15,13 @@
                 <form method="POST" action="<%= formActionSubmit %>">
                     <label for="title">Title (40 characters maximum)
                         <input type="text" id="title" name="title" maxlength="40" placeholder="Title"
-                            value="<%= typeof locals.oldData !== 'undefined' &&  locals.oldData ? oldData.title : ''  %>">
+                            value="<%= typeof locals.oldData !== 'undefined' &&  locals.oldData ? oldData.title : ''  %>"
+                            required>
                     </label>
                     <label for="messageBody">Message (100 characters maximum)
                         <textarea name="messageBody" rows="6" maxlength="100" placeholder="Type message here..."
-                            id="messageBody"><%= typeof locals.oldData !== 'undefined' &&  locals.oldData ? oldData.messageBody : ''  %></textarea>
+                            id="messageBody"
+                            required><%= typeof locals.oldData !== 'undefined' &&  locals.oldData ? oldData.messageBody : ''  %></textarea>
                     </label>
 
                     <button class="button-submit"><%= action %></button>
