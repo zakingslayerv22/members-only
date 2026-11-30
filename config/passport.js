@@ -1,7 +1,10 @@
 const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
 const bcrypt = require("bcryptjs");
-const db = require("../db/usersQueries");
+const db = require("../db/pool");
+const User = require("../db/User");
+
+const userModel = new User(db);
 
 const authErrorMessage = "Incorrect Email/Password combination.";
 
@@ -12,7 +15,7 @@ passport.use(
     },
     async (email, password, done) => {
       try {
-        const user = await db.selectUserByEmail(email);
+        const user = await userModel.selectUserByEmail(email);
 
         if (!user) {
           return done(null, false, { message: authErrorMessage });
@@ -38,7 +41,7 @@ passport.serializeUser((user, done) => {
 
 passport.deserializeUser(async (id, done) => {
   try {
-    const user = await db.selectUserById(id);
+    const user = await userModel.selectUserById(id);
     // console.log(user.id);
     done(null, user);
   } catch (err) {
