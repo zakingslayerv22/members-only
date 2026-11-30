@@ -1,5 +1,8 @@
 const { body } = require("express-validator");
-const db = require("../db/usersQueries");
+const db = require("../db/pool");
+const User = require("../db/User");
+
+const user = new User(db);
 
 const lengthErr = "must contain 3 to 30 characters.";
 const alphabetErr = "must contain alphabets only";
@@ -22,7 +25,7 @@ const validateUserSignupInput = [
     .isEmail()
     .normalizeEmail()
     .custom(async (email) => {
-      const existingUser = await db.selectUserByEmail(email);
+      const existingUser = await user.selectUserByEmail(email);
       if (existingUser)
         throw new Error("Email has been taken already. Pick another email.");
     }),
